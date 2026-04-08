@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test App Status</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #1a1a1a; color: white; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #10b981; }
+        .info { background: #3b82f6; }
+        .warning { background: #f59e0b; }
+    </style>
+</head>
+<body>
+    <h1>🚀 Finance App Status</h1>
+    
+    <div class="status success">
+        ✅ Development server is running on http://localhost:8082/
+    </div>
+    
+    <div class="status info">
+        📱 New Features Added:
+        <ul>
+            <li>Financial Challenges (/challenges)</li>
+            <li>Communities (/communities)</li>
+            <li>AI Predictions (Dashboard → AI Predictions tab)</li>
+        </ul>
+    </div>
+    
+    <div class="status warning">
+        ⚠️ Database Setup Required:
+        <br>Visit /challenges or /communities to see setup instructions
+    </div>
+    
+    <div class="status info">
+        🎯 Quick Test:
+        <ol>
+            <li>Open <a href="http://localhost:8082/" target="_blank" style="color: #60a5fa;">http://localhost:8082/</a></li>
+            <li>Click "Challenges" in sidebar</li>
+            <li>You should see database setup notice</li>
+            <li>Click "AI Predictions" tab on dashboard</li>
+            <li>You should see prediction interface</li>
+        </ol>
+    </div>
+    
+    <script>
+        // Auto-refresh every 30 seconds to check server status
+        setTimeout(() => {
+            fetch('http://localhost:8082/')
+                .then(() => {
+                    document.querySelector('.success').innerHTML = '✅ App is running and accessible!';
+                })
+                .catch(() => {
+                    document.querySelector('.success').innerHTML = '❌ App server not responding';
+                    document.querySelector('.success').className = 'status warning';
+                });
+        }, 1000);
+    </script>
+</body>
+</html>
